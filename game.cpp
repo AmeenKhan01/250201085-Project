@@ -151,3 +151,120 @@ void displayStatus()
         cout << "Passenger: Waiting for Taxi\n";
     }
 }
+
+bool isValidMove(int r, int c)
+{
+    if(r < 0 || r >= SIZE ||
+       c < 0 || c >= SIZE)
+    {
+        cout << "\nYou cannot leave the city!\n";
+        return false;
+    }
+
+    if(city[r][c] == '#')
+    {
+        cout << "\nRoad blocked by building!\n";
+        return false;
+    }
+
+    if(traffic[r][c])
+    {
+        cout << "\nTraffic obstacle! Choose another road.\n";
+        return false;
+    }
+
+    return true;
+}
+
+void pickupPassenger()
+{
+    if(!hasPassenger &&
+       taxiRow == passengerRow &&
+       taxiCol == passengerCol)
+    {
+        hasPassenger = true;
+        distanceTravelled = 0;
+
+        cout << "\nPassenger picked up successfully!\n";
+        cout << "Now take the passenger to destination D.\n";
+    }
+}
+
+void dropPassenger()
+{
+    if(hasPassenger &&
+       taxiRow == destinationRow &&
+       taxiCol == destinationCol)
+    {
+        int earnedPoints = 100 + (distanceTravelled * 10);
+
+        score += earnedPoints;
+
+        hasPassenger = false;
+
+        cout << "\nPassenger dropped successfully!\n";
+        cout << "Points Earned: " << earnedPoints << endl;
+
+        if(score >= 700)
+        {
+            level = 3;
+        }
+        else if(score >= 300)
+        {
+            level = 2;
+        }
+
+        cout << "Current Level: " << level << endl;
+
+        cout << "\nA new passenger is waiting!\n";
+
+        generatePassenger();
+    }
+}
+
+void moveTaxi(char direction)
+{
+    int newRow = taxiRow;
+    int newCol = taxiCol;
+
+    if(direction == 'W' || direction == 'w')
+    {
+        newRow--;
+    }
+    else if(direction == 'S' || direction == 's')
+    {
+        newRow++;
+    }
+    else if(direction == 'A' || direction == 'a')
+    {
+        newCol--;
+    }
+    else if(direction == 'D' || direction == 'd')
+    {
+        newCol++;
+    }
+    else
+    {
+        cout << "\nInvalid key! Use W, A, S, D.\n";
+        return;
+    }
+
+    if(isValidMove(newRow, newCol))
+    {
+        taxiRow = newRow;
+        taxiCol = newCol;
+
+        fuel--;
+        movesLeft--;
+
+        if(hasPassenger)
+        {
+            distanceTravelled++;
+        }
+
+        cout << "\nTaxi moved successfully!\n";
+
+        pickupPassenger();
+        dropPassenger();
+    }
+}
