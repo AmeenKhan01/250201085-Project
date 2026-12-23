@@ -40,7 +40,7 @@ bool newHighScore = false;
 bool hasPassenger = false;
 string statusMessage = "Pick up the passenger (P)!";
 
-char city[SIZE][SIZE] = {
+char city[SIZE][SIZE+1] = {
     "##########",
     "#........#",
     "#..##....#",
