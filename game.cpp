@@ -268,3 +268,200 @@ void moveTaxi(char direction)
         dropPassenger();
     }
 }
+
+void saveHighScore()
+{
+    int oldHighScore = 0;
+
+    ifstream inputFile("highscore.txt");
+
+    if(inputFile)
+    {
+        inputFile >> oldHighScore;
+    }
+
+    inputFile.close();
+
+    if(score > oldHighScore)
+    {
+        ofstream outputFile("highscore.txt");
+
+        outputFile << score;
+
+        outputFile.close();
+
+        cout << "\nCongratulations! New High Score!\n";
+    }
+}
+
+void displayHighScore()
+{
+    int highScore = 0;
+
+    ifstream inputFile("highscore.txt");
+
+    if(inputFile)
+    {
+        inputFile >> highScore;
+    }
+
+    inputFile.close();
+
+    cout << "\nHighest Score: " << highScore << endl;
+}
+
+void instructions()
+{
+    cout << "\n========== INSTRUCTIONS ==========\n";
+
+    cout << "\nT = Taxi";
+    cout << "\nP = Passenger";
+    cout << "\nD = Destination";
+    cout << "\n# = Building";
+    cout << "\n. = Road";
+    cout << "\nX = Traffic";
+
+    cout << "\n\nControls:";
+    cout << "\nW = Move Up";
+    cout << "\nS = Move Down";
+    cout << "\nA = Move Left";
+    cout << "\nD = Move Right";
+    cout << "\nQ = Quit Game";
+
+    cout << "\n\nFirst pick up the passenger.";
+    cout << "\nThen take the passenger to destination.";
+    cout << "\nEarn points and save fuel.";
+
+    cout << "\n==================================\n";
+}
+
+void gameOver()
+{
+    cout << "\n\n========== GAME OVER ==========\n";
+
+    if(fuel <= 0)
+    {
+        cout << "Your taxi ran out of fuel!\n";
+    }
+    else if(movesLeft <= 0)
+    {
+        cout << "You ran out of moves!\n";
+    }
+
+    cout << "Final Score: " << score << endl;
+    cout << "Level Reached: " << level << endl;
+
+    saveHighScore();
+
+    displayHighScore();
+
+    cout << "================================\n";
+}
+
+void startGame()
+{
+    taxiRow = 1;
+    taxiCol = 1;
+
+    score = 0;
+    fuel = 100;
+    movesLeft = 120;
+    level = 1;
+    distanceTravelled = 0;
+
+    hasPassenger = false;
+    gameRunning = true;
+
+    for(int i = 0; i < SIZE; i++)
+    {
+        for(int j = 0; j < SIZE; j++)
+        {
+            traffic[i][j] = false;
+        }
+    }
+
+    createTraffic();
+    generatePassenger();
+
+    while(gameRunning && fuel > 0 && movesLeft > 0)
+    {
+        displayBoard();
+
+        displayStatus();
+
+        char move;
+
+        cout << "\nEnter Movement (W/A/S/D) or Q to Quit: ";
+
+        cin >> move;
+
+        if(move == 'Q' || move == 'q')
+        {
+            gameRunning = false;
+            break;
+        }
+
+        moveTaxi(move);
+    }
+
+    if(fuel <= 0 || movesLeft <= 0)
+    {
+        gameOver();
+    }
+}
+
+int main()
+{
+    srand(time(0));
+
+    int choice;
+
+    do
+    {
+        cout << "\n\n";
+        cout << "====================================\n";
+        cout << "       RUSH HOUR TAXI GAME\n";
+        cout << "====================================\n";
+
+        cout << "\n1. Start Game";
+        cout << "\n2. Instructions";
+        cout << "\n3. High Score";
+        cout << "\n4. Exit";
+
+        cout << "\n\nEnter Your Choice: ";
+
+        if(!(cin >> choice))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            cout << "\nInvalid input!\n";
+            continue;
+        }
+
+        switch(choice)
+        {
+            case 1:
+                startGame();
+                break;
+
+            case 2:
+                instructions();
+                break;
+
+            case 3:
+                displayHighScore();
+                break;
+
+            case 4:
+                cout << "\nThank you for playing!\n";
+                break;
+
+            default:
+                cout << "\nInvalid choice! Try again.\n";
+        }
+
+    } while(choice != 4);
+
+    return 0;
+}
