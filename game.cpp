@@ -760,7 +760,7 @@ void drawmenuscreen()
     DrawRoundRect(200, 140, 500, 440, colors[GHOST_WHITE], 20);
 
     DrawString(345, 510, "RUSH HOUR TAXI", colors[DARK_BLUE]);
-    DrawString(330, 475, "Muhammad Hamza - 250201085", colors[DARK_SLATE_GRAY]);
+    DrawString(330, 475, "Muhammad Ameen - 250201085", colors[DARK_SLATE_GRAY]);
     DrawLine(250, 455, 650, 455, 2, colors[LIGHT_GRAY]);
 
     DrawString(355, 385, "1. Start Game", colors[BLACK]);
